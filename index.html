@@ -37,13 +37,6 @@ nav{position:fixed;top:0;width:100%;z-index:100;padding:0 2rem;background:rgba(2
 /* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 2rem 60px;position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(91,141,238,.12),transparent 50%),radial-gradient(ellipse at 80% 30%,rgba(139,92,246,.1),transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(236,72,153,.07),transparent 50%)}
-.floating-cards{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fc{position:absolute;background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:.8rem 1.2rem;font-size:13px;font-weight:700;animation:float 6s ease-in-out infinite;opacity:.7;white-space:nowrap}
-.fc1{top:18%;right:8%;animation-delay:0s}
-.fc2{top:30%;left:6%;animation-delay:1.5s}
-.fc3{bottom:28%;right:10%;animation-delay:3s}
-.fc4{bottom:20%;left:8%;animation-delay:4.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 .hero-in{position:relative;max-width:800px;margin:auto}
 .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(91,141,238,.12);border:1px solid rgba(91,141,238,.3);padding:6px 18px;border-radius:30px;font-size:13px;color:var(--blue);margin-bottom:1.5rem;font-weight:700}
 .hero h1{font-size:3.5rem;font-weight:900;line-height:1.15;margin-bottom:1.2rem}
@@ -273,13 +266,7 @@ section{scroll-margin-top:70px}
 
 <div class="glow" id="glow"></div>
 
-<!-- FLOATING CARDS -->
-<div class="floating-cards">
-  <div class="fc fc1">✈️ رحلات فاخرة</div>
-  <div class="fc fc2">🌍 +150 وجهة</div>
-  <div class="fc fc3">⭐ 4.9 تقييم</div>
-  <div class="fc fc4">🎫 حجز فوري</div>
-</div>
+
 
 <!-- NAV -->
 <nav>
