@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wanderlust | وندرلست</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{
+  --bg:#f7f8fc;--card:#ffffff;--card2:#f0f2f9;
+  --blue:#3b6fd6;--purple:#7c4fde;--pink:#e0529a;
+  --gold:#e08e0b;--green:#0e9e6e;
+  --text:#1c1d2b;--muted:#6b6f85;--border:#e3e6f0;
+  --grad:linear-gradient(135deg,#3b6fd6,#7c4fde);
+  --grad2:linear-gradient(135deg,#e0529a,#e08e0b);
+}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+/* CURSOR GLOW */
+.glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(91,141,238,.08),transparent 70%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;transition:0.1s}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:0 2rem;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-size:1.4rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;letter-spacing:1px}
+.nav-links{display:flex;gap:4px}
+.nl{padding:7px 14px;border-radius:8px;font-size:13.5px;color:var(--muted);cursor:pointer;transition:.2s;font-weight:600}
+.nl:hover{color:var(--text);background:var(--card2)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.btn-outline{background:transparent;border:1.5px solid var(--purple);color:var(--purple);padding:7px 16px;border-radius:24px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;transition:.2s}
+.btn-outline:hover{background:var(--purple);color:#fff}
+.btn-grad{background:var(--grad);color:#fff;border:none;padding:8px 18px;border-radius:24px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;transition:.2s}
+.btn-grad:hover{opacity:.85;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 2rem 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(91,141,238,.12),transparent 50%),radial-gradient(ellipse at 80% 30%,rgba(139,92,246,.1),transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(236,72,153,.07),transparent 50%)}
+.floating-cards{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fc{position:absolute;background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:.8rem 1.2rem;font-size:13px;font-weight:700;animation:float 6s ease-in-out infinite;opacity:.7;white-space:nowrap}
+.fc1{top:18%;right:8%;animation-delay:0s}
+.fc2{top:30%;left:6%;animation-delay:1.5s}
+.fc3{bottom:28%;right:10%;animation-delay:3s}
+.fc4{bottom:20%;left:8%;animation-delay:4.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-in{position:relative;max-width:800px;margin:auto}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(91,141,238,.12);border:1px solid rgba(91,141,238,.3);padding:6px 18px;border-radius:30px;font-size:13px;color:var(--blue);margin-bottom:1.5rem;font-weight:700}
+.hero h1{font-size:3.5rem;font-weight:900;line-height:1.15;margin-bottom:1.2rem}
+.hero h1 .g1{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .g2{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;line-height:1.8;margin-bottom:2.5rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-big{padding:14px 32px;border-radius:30px;font-size:15px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.25s;border:none}
+.btn-big.primary{background:var(--grad);color:#fff}
+.btn-big.primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(91,141,238,.35)}
+.btn-big.secondary{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-big.secondary:hover{border-color:var(--purple);color:var(--purple)}
+.search-wrap{margin-top:3rem;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.3rem;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:720px;margin-left:auto;margin-right:auto}
+.search-wrap select,.search-wrap input{flex:1;min-width:140px;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:12px;font-size:14px;font-family:'Cairo',sans-serif}
+.search-wrap select option{background:var(--card2)}
+.search-wrap button{background:var(--grad);color:#fff;border:none;padding:11px 28px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Cairo',sans-serif;white-space:nowrap}
+.hero-img-wrap{margin-top:3rem;max-width:780px;margin-left:auto;margin-right:auto;border-radius:24px;overflow:hidden;box-shadow:0 25px 60px rgba(60,70,150,.18);border:1px solid var(--border)}
+.hero-img{width:100%;display:block;height:380px;object-fit:cover}
+@media(max-width:600px){.hero-img{height:240px}}
+
+/* STATS BAR */
+.stats-bar{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 2rem}
+.stats-in{max-width:1200px;margin:auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.stat-item{text-align:center}
+.stat-num{font-size:1.8rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* SECTIONS */
+.sec{max-width:1200px;margin:auto;padding:5rem 1.5rem}
+.sec-hd{text-align:center;margin-bottom:3rem}
+.sec-hd .tag{display:inline-block;background:rgba(139,92,246,.15);color:var(--purple);padding:5px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:.8rem;letter-spacing:.5px}
+.sec-hd h2{font-size:2rem;font-weight:900;margin-bottom:.5rem}
+.sec-hd p{color:var(--muted);font-size:14.5px}
+
+/* DESTINATION CARDS */
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.dest-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:.3s;position:relative;group:true}
+.dest-card:hover{transform:translateY(-8px);border-color:var(--purple);box-shadow:0 20px 50px rgba(139,92,246,.2)}
+.dest-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;position:relative;overflow:hidden}
+.dest-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.6))}
+.dest-overlay{position:absolute;bottom:0;left:0;right:0;padding:1rem;z-index:1;display:flex;justify-content:space-between;align-items:flex-end}
+.dest-rating{background:rgba(245,158,11,.2);border:1px solid var(--gold);color:var(--gold);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.dest-badge2{background:rgba(16,185,129,.2);border:1px solid var(--green);color:var(--green);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.fav-btn{position:absolute;top:12px;left:12px;z-index:2;background:rgba(0,0,0,.4);border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;color:#888;transition:.2s}
+.fav-btn.on{color:#ec4899}
+.dest-body{padding:1.2rem}
+.dest-title{font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.dest-loc{font-size:13px;color:var(--muted);margin-bottom:.8rem}
+.dest-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.9rem}
+.dtag{background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:3px 10px;border-radius:20px}
+.dest-footer{display:flex;align-items:center;justify-content:space-between}
+.dest-price{font-size:1.15rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dest-btn{background:var(--grad);color:#fff;border:none;padding:8px 16px;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:700;font-family:'Cairo',sans-serif;transition:.2s}
+.dest-btn:hover{opacity:.85}
+
+/* CATEGORIES */
+.cat-scroller{padding:.5rem 0 1.2rem}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:700px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:.3s;animation:catBounce 3s ease-in-out infinite}
+.cat-card:hover{background:var(--card2);border-color:var(--purple);transform:translateY(-6px) scale(1.04);animation-play-state:paused}
+.cat-icon{font-size:2.2rem;margin-bottom:.7rem;display:inline-block;transition:.3s}
+.cat-card:hover .cat-icon{transform:scale(1.2) rotate(-6deg)}
+.cat-name{font-size:13.5px;font-weight:700;margin-bottom:.2rem}
+.cat-count{font-size:11px;color:var(--muted)}
+@keyframes catBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* COMPANIES */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.comp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:.25s;cursor:pointer}
+.comp-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.comp-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.comp-logo{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.comp-name{font-weight:700;font-size:.95rem}
+.comp-loc{font-size:12px;color:var(--muted)}
+.comp-stats{display:flex;gap:12px;margin-bottom:1rem}
+.cstat{text-align:center;flex:1;background:var(--card2);border-radius:10px;padding:.5rem}
+.cstat-n{font-size:.95rem;font-weight:700;color:var(--blue)}
+.cstat-l{font-size:10px;color:var(--muted);margin-top:1px}
+.comp-tags{display:flex;gap:5px;flex-wrap:wrap}
+.ctag{background:rgba(91,141,238,.1);color:var(--blue);font-size:11px;padding:3px 8px;border-radius:20px}
+.comp-btn{width:100%;background:transparent;border:1px solid var(--border);color:var(--text);padding:8px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;font-family:'Cairo',sans-serif;margin-top:1rem;transition:.2s}
+.comp-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* OFFERS */
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.3rem}
+.offer-card{border-radius:20px;padding:1.8rem;position:relative;overflow:hidden;cursor:pointer;transition:.3s;color:#fff}
+.offer-card:hover{transform:translateY(-5px)}
+.offer-card.oc1{background:linear-gradient(135deg,#1e1040,#2d1b69)}
+.offer-card.oc2{background:linear-gradient(135deg,#0f2027,#1a4a5c)}
+.offer-card.oc3{background:linear-gradient(135deg,#1a0533,#4a0e6b)}
+.offer-card::before{content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04);top:-40px;left:-40px}
+.offer-dis{font-size:2.2rem;font-weight:900;margin-bottom:.5rem;color:#fff}
+.offer-title{font-size:1rem;font-weight:700;margin-bottom:.3rem;color:#fff}
+.offer-desc{font-size:13px;color:rgba(255,255,255,.85);margin-bottom:1.2rem;line-height:1.6}
+.offer-code{background:rgba(255,255,255,.15);border:1px dashed rgba(255,255,255,.4);padding:7px 14px;border-radius:8px;font-family:monospace;font-size:.9rem;letter-spacing:2px;cursor:pointer;display:inline-block;margin-bottom:1rem;transition:.2s;color:#fff;font-weight:700}
+.offer-code:hover{background:rgba(255,255,255,.25)}
+.offer-btn{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 18px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;transition:.2s}
+.offer-btn:hover{background:rgba(255,255,255,.32)}
+.offer-exp{position:absolute;top:1rem;left:1rem;background:rgba(245,158,11,.25);border:1px solid rgba(245,158,11,.5);color:#ffd27a;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.rev-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;transition:.2s}
+.rev-card:hover{border-color:var(--purple)}
+.rev-head{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.rev-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:#fff;flex-shrink:0}
+.rev-name{font-weight:700;font-size:.9rem}
+.rev-dest{font-size:12px;color:var(--muted)}
+.rev-stars{color:var(--gold);font-size:.95rem;margin-bottom:.6rem}
+.rev-text{color:var(--muted);font-size:13.5px;line-height:1.75;font-style:italic}
+.rev-quote{font-size:2.5rem;color:var(--purple);opacity:.3;line-height:1;margin-bottom:.3rem}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:.3s}
+.blog-card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative}
+.blog-body{padding:1.2rem}
+.blog-tag{background:rgba(91,141,238,.12);color:var(--blue);font-size:11px;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:.5rem;font-weight:700}
+.blog-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem;line-height:1.5}
+.blog-meta{display:flex;gap:10px;font-size:12px;color:var(--muted)}
+.blog-more{color:var(--purple);font-size:13px;font-weight:700;cursor:pointer;margin-top:.6rem;display:inline-block;transition:.2s}
+.blog-more:hover{color:var(--blue)}
+
+/* BOOKING */
+.book-wrap{max-width:700px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem;position:relative;overflow:hidden}
+.book-wrap::before{content:'';position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(91,141,238,.08),transparent);top:-80px;right:-80px;pointer-events:none}
+.book-title{font-size:1.3rem;font-weight:900;margin-bottom:.3rem}
+.book-sub{font-size:13.5px;color:var(--muted);margin-bottom:2rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:.4rem}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:12px;font-size:14px;font-family:'Cairo',sans-serif;transition:.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--purple)}
+.fg select option{background:var(--card2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.frow{grid-template-columns:1fr}}
+.book-btn{width:100%;background:var(--grad);color:#fff;border:none;padding:14px;border-radius:14px;font-size:1rem;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.25s;margin-top:.5rem}
+.book-btn:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 10px 30px rgba(91,141,238,.3)}
+.book-btn-alt{background:transparent;border:1.5px solid var(--purple);color:var(--purple);box-shadow:none}
+.book-btn-alt:hover{background:var(--purple);color:#fff;box-shadow:0 10px 30px rgba(124,79,222,.25)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;margin:auto}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
+.contact-info{display:flex;flex-direction:column;gap:12px}
+.ci{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;display:flex;align-items:center;gap:12px;transition:.2s}
+.ci:hover{border-color:var(--purple)}
+.ci-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.ci-lbl{font-size:12px;color:var(--muted);margin-bottom:2px}
+.ci-val{font-size:13.5px;font-weight:700}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.8rem}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1000px;margin:auto}
+@media(max-width:700px){.about-wrap{grid-template-columns:1fr}}
+.about-visual{position:relative;height:380px}
+.av-main{position:absolute;inset:0;background:var(--grad);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:9rem;overflow:hidden}
+.av-main::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.av-card{position:absolute;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:.8rem 1.1rem;backdrop-filter:blur(10px)}
+.av-card1{bottom:-16px;right:-16px;font-size:13px}
+.av-card2{top:-16px;left:-16px;font-size:13px}
+.about-text h2{font-size:2rem;font-weight:900;margin-bottom:1rem}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:1rem;font-size:14.5px}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.2rem}
+.af{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.af-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+
+/* CTA BANNER */
+.cta-banner{background:var(--grad);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'✈';position:absolute;font-size:15rem;opacity:.07;top:-30px;right:5%;animation:fly 8s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+.cta-banner h2{font-size:2rem;font-weight:900;margin-bottom:.6rem;color:#fff}
+.cta-banner p{color:rgba(255,255,255,.8);margin-bottom:2rem;font-size:15px}
+.cta-banner button{background:#fff;color:var(--purple);border:none;padding:13px 35px;border-radius:30px;font-size:15px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:.2s}
+.cta-banner button:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+/* FOOTER */
+footer{background:var(--card);border-top:1px solid var(--border);padding:3rem 2rem 1.5rem}
+.foot-in{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+@media(max-width:800px){.foot-in{grid-template-columns:1fr 1fr}}
+.fc-brand .logo-f{font-size:1.3rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.6rem}
+.fc-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:1rem}
+.socials{display:flex;gap:8px}
+.soc{width:36px;height:36px;border-radius:10px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;transition:.2s}
+.soc:hover{background:var(--purple);border-color:var(--purple)}
+.fc-col h4{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.9rem}
+.fc-col a{display:block;font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:.4rem;transition:.15s}
+.fc-col a:hover{color:var(--blue)}
+.foot-bot{text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(20,20,35,.6);z-index:500;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;backdrop-filter:blur(4px)}
+.modal-ov.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:24px;width:100%;max-width:820px;overflow:hidden;margin:auto;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-hdr{height:220px;display:flex;align-items:center;justify-content:center;font-size:7rem;position:relative}
+.modal-close{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.4);color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:.2s}
+.modal-close:hover{background:var(--purple)}
+.modal-body{padding:1.8rem}
+.modal-body h2{font-size:1.5rem;font-weight:900;margin-bottom:.3rem}
+.modal-sub{color:var(--muted);font-size:13px;margin-bottom:1.5rem}
+.modal-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.3rem}
+@media(max-width:600px){.modal-grid{grid-template-columns:1fr}}
+.mbox{background:var(--card2);border-radius:14px;padding:1.1rem;margin-bottom:.8rem}
+.mbox h3{font-size:.88rem;font-weight:700;color:var(--blue);margin-bottom:.7rem}
+.pday{border-right:3px solid var(--purple);padding:.5rem .8rem;background:var(--card);border-radius:0 10px 10px 0;margin-bottom:.4rem}
+.pday-n{font-size:11px;color:var(--purple);font-weight:700;margin-bottom:1px}
+.pday-t{font-size:13px;color:var(--muted)}
+.inc-l{list-style:none;font-size:13px;color:var(--muted);line-height:2}
+.exc-l li::before{content:'❌ '}.inc-l li::before{content:'✅ '}
+.price-box{background:var(--grad);border-radius:14px;padding:1.3rem;text-align:center;color:#fff}
+.big-price{font-size:1.9rem;font-weight:900;margin:.3rem 0}
+.price-sub{font-size:12px;opacity:.8}
+.price-btn{width:100%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px;border-radius:10px;font-size:14px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;margin-top:.9rem;transition:.2s}
+.price-btn:hover{background:rgba(255,255,255,.35)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;padding:11px 24px;border-radius:30px;font-size:13.5px;font-weight:700;z-index:999;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;font-family:'Cairo',sans-serif}
+.toast.show{opacity:1}
+
+section{scroll-margin-top:70px}
+@media(max-width:600px){.hero h1{font-size:2.1rem}.nav-links{display:none}.foot-in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="glow" id="glow"></div>
+
+<!-- FLOATING CARDS -->
+<div class="floating-cards">
+  <div class="fc fc1">✈️ رحلات فاخرة</div>
+  <div class="fc fc2">🌍 +150 وجهة</div>
+  <div class="fc fc3">⭐ 4.9 تقييم</div>
+  <div class="fc fc4">🎫 حجز فوري</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <div class="logo">🌍 Wanderlust</div>
+    <div class="nav-links">
+      <div class="nl" onclick="goTo('s-dest')">الوجهات</div>
+      <div class="nl" onclick="goTo('s-offers')">العروض</div>
+      <div class="nl" onclick="goTo('s-blog')">المدونة</div>
+      <div class="nl" onclick="goTo('s-about')">من نحن</div>
+      <div class="nl" onclick="goTo('s-contact')">تواصل</div>
+    </div>
+    <div class="nav-r">
+      <button class="btn-outline" onclick="goTo('s-booking')">🎫 احجز الآن</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="s-hero">
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="hero-tag">🌟 الوجهة القادمة تنتظرك</div>
+    <h1>اكتشف <span class="g1">جمال العالم</span><br>مع <span class="g2">أفضل الرحلات</span></h1>
+    <p>منصتك الأولى للسفر والسياحة — نجمعك بأفضل شركات السياحة وأروع الوجهات حول العالم بأسعار لا تُقاوم</p>
+    <div class="hero-btns">
+      <button class="btn-big primary" onclick="goTo('s-dest')">🗺 استكشف الوجهات</button>
+      <button class="btn-big secondary" onclick="goTo('s-offers')">🎁 العروض الحالية</button>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="https://images.pexels.com/photos/3355735/pexels-photo-3355735.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="شاطئ غروب الشمس" class="hero-img" loading="eager">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-in">
+    <div class="stat-item"><div class="stat-num">+5000</div><div class="stat-lbl">رحلة منفذة</div></div>
+    <div class="stat-item"><div class="stat-num">+150</div><div class="stat-lbl">وجهة سياحية</div></div>
+    <div class="stat-item"><div class="stat-num">98%</div><div class="stat-lbl">رضا العملاء</div></div>
+    <div class="stat-item"><div class="stat-num">+10</div><div class="stat-lbl">سنوات خبرة</div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="s-cats">
+<div class="sec">
+  <div class="sec-hd">
+    <div class="tag">🗂 تصفح حسب النوع</div>
+    <h2>أنواع الرحلات</h2>
+    <p>اختر نوع رحلتك المثالية</p>
+  </div>
+  <div class="cat-scroller"><div class="cat-grid" id="cat-grid"></div></div>
+</div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="s-dest" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="sec">
+  <div class="sec-hd">
+    <div class="tag">✈ الوجهات السياحية</div>
+    <h2>أبرز الوجهات</h2>
+    <p>رحلات مختارة بعناية لتجربة لا تُنسى</p>
+  </div>
+  <div class="dest-grid" id="dest-grid"></div>
+</div>
+</section>
+
+<!-- OFFERS -->
+<section id="s-offers" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="sec">
+  <div class="sec-hd">
+    <div class="tag">🎁 عروض حصرية</div>
+    <h2>العروض والخصومات</h2>
+    <p>اضغط على الكود لنسخه واستخدامه عند الحجز</p>
+  </div>
+  <div class="offers-grid" id="offers-grid"></div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>جاهز تبدأ مغامرتك؟ 🚀</h2>
+  <p>احجز رحلتك الآن واستمتع بأفضل تجربة سفر في حياتك</p>
+  <button onclick="goTo('s-booking')">احجز الآن 🎫</button>
+</div>
+
+<!-- REVIEWS -->
+<section id="s-reviews">
+<div class="sec">
+  <div class="sec-hd">
+    <div class="tag">⭐ تقييمات العملاء</div>
+    <h2>ماذا قال مسافرونا</h2>
+  </div>
+  <div class="rev-grid" id="rev-grid"></div>
+</div>
+</section>
+
+<!-- BLOG -->
+<section id="s-blog" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="sec">
+  <div class="sec-hd">
+    <div class="tag">📝 مدونة السفر</div>
+    <h2>مقالات ونصائح سياحية</h2>
+  </div>
+  <div class="blog-grid" id="blog-grid"></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="s-about">
+<div class="sec">
+  <div class="sec-hd"><div class="tag">ℹ من نحن</div><h2>قصتنا</h2></div>
+  <div class="about-wrap">
+    <div class="about-visual">
+      <div class="av-main">🌍</div>
+      <div class="av-card av-card1">🏆 أفضل منصة سياحية 2024</div>
+      <div class="av-card av-card2">✈ +5000 رحلة ناجحة</div>
+    </div>
+    <div class="about-text">
+      <h2>نحن <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Wanderlust</span></h2>
+      <p>منصة سياحية رائدة تأسست عام 2014، تجمع بين المسافرين وأفضل شركات السياحة في مصر والعالم العربي.</p>
+      <p>نؤمن بأن السفر ليس مجرد رحلة، بل تجربة تغير حياتك وتوسع آفاقك. لهذا نضمن لك أفضل تجربة بأعلى معايير الجودة.</p>
+      <div class="about-feats">
+        <div class="af"><div class="af-ic" style="background:rgba(91,141,238,.15)">✅</div><span>خدمة 24/7</span></div>
+        <div class="af"><div class="af-ic" style="background:rgba(139,92,246,.15)">🔒</div><span>حجز آمن 100%</span></div>
+        <div class="af"><div class="af-ic" style="background:rgba(16,185,129,.15)">💰</div><span>ضمان أفضل سعر</span></div>
+        <div class="af"><div class="af-ic" style="background:rgba(245,158,11,.15)">🏆</div><span>ضمان الجودة</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="s-booking" style="background:var(--card);border-top:1px solid var(--border)">
+<div class="sec">
+  <div class="sec-hd"><div class="tag">🎫 احجز الآن</div><h2>نموذج الحجز</h2></div>
+  <div class="book-wrap">
+    <div class="book-title">أكمل بيانات حجزك</div>
+    <div class="book-sub">سيتواصل معك فريقنا خلال 24 ساعة لتأكيد الحجز</div>
+    <div class="fg"><label>اختر الرحلة</label>
+      <select id="bk-trip"><option>🏖 الغردقة 7 أيام - 4500 ج</option><option>🕌 إسطنبول 5 أيام - 12000 ج</option><option>🏙 دبي 4 أيام - 9500 ج</option><option>🌹 شهر عسل المالديف 7 أيام - 18000 ج</option><option>🕋 رحلة العمرة 10 أيام - 8000 ج</option><option>👨‍👩‍👧 رحلة عائلية أقصر 3 أيام - 3500 ج</option></select></div>
+    <div class="frow">
+      <div class="fg"><label>الاسم الكامل</label><input type="text" id="bk-name" placeholder="اسمك الكامل"></div>
+      <div class="fg"><label>رقم الهاتف</label><input type="tel" id="bk-phone" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>تاريخ السفر</label><input type="date" id="bk-date"></div>
+      <div class="fg"><label>عدد الأشخاص</label><select id="bk-pax"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    </div>
+    <div class="fg"><label>طريقة الدفع</label>
+      <select id="bk-pay"><option>💳 بطاقة بنكية</option><option>📱 فودافون كاش</option><option>💸 انستاباي</option><option>💵 دفع عند الوصول</option></select></div>
+    <div class="fg"><label>ملاحظات</label><textarea rows="3" id="bk-notes" placeholder="أي طلبات خاصة..."></textarea></div>
+    <button class="book-btn" onclick="submitBooking('whatsapp')">📲 تأكيد الحجز عبر واتساب</button>
+    <button class="book-btn book-btn-alt" onclick="submitBooking('email')">📧 تأكيد الحجز عبر البريد الإلكتروني</button>
+    <div style="text-align:center;margin-top:1rem;font-size:12.5px;color:var(--muted)">اختر طريقة التواصل التي تناسبك لإرسال تفاصيل حجزك</div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="s-contact">
+<div class="sec">
+  <div class="sec-hd"><div class="tag">📞 تواصل معنا</div><h2>نحن هنا لمساعدتك</h2></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="ci"><div class="ci-ic" style="background:rgba(37,211,102,.12);color:#25d366">💬</div><div><div class="ci-lbl">واتساب</div><div class="ci-val">01205968370</div></div></div>
+      <div class="ci"><div class="ci-ic" style="background:rgba(91,141,238,.12);color:var(--blue)">📞</div><div><div class="ci-lbl">هاتف</div><div class="ci-val">01205968370</div></div></div>
+      <div class="ci"><div class="ci-ic" style="background:rgba(245,158,11,.12);color:var(--gold)">📧</div><div><div class="ci-lbl">بريد إلكتروني</div><div class="ci-val">nabilmalaknabil44@gmail.com</div></div></div>
+      <div class="ci"><div class="ci-ic" style="background:rgba(236,72,153,.12);color:var(--pink)">📍</div><div><div class="ci-lbl">العنوان</div><div class="ci-val">القاهرة - المنيا، مصر</div></div></div>
+    </div>
+    <div class="contact-form">
+      <div class="fg"><label>الاسم</label><input type="text" id="ct-name" placeholder="اسمك الكامل"></div>
+      <div class="fg"><label>الهاتف</label><input type="tel" id="ct-phone" placeholder="01xxxxxxxxx"></div>
+      <div class="fg"><label>الرسالة</label><textarea rows="4" id="ct-msg" placeholder="كيف نساعدك؟"></textarea></div>
+      <button class="book-btn" onclick="submitContact('whatsapp')">📲 إرسال عبر واتساب</button>
+      <button class="book-btn book-btn-alt" onclick="submitContact('email')">📧 إرسال عبر البريد الإلكتروني</button>
+      <div style="text-align:center;margin-top:1rem;font-size:12.5px;color:var(--muted)">اختر طريقة التواصل التي تناسبك</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="fc-brand">
+      <div class="logo-f">🌍 Wanderlust</div>
+      <p>منصتك الأولى للسفر والسياحة — نجمعك بأفضل شركات السياحة وأروع الوجهات حول العالم.</p>
+      <div class="socials"><div class="soc">📘</div><div class="soc">📷</div><div class="soc">▶</div><div class="soc">💬</div></div>
+    </div>
+    <div class="fc-col"><h4>الوجهات</h4><a>مصر</a><a>تركيا</a><a>دبي</a><a>أوروبا</a><a>آسيا</a></div>
+    <div class="fc-col"><h4>روابط سريعة</h4><a onclick="goTo('s-dest')">الرحلات</a><a onclick="goTo('s-offers')">العروض</a><a onclick="goTo('s-booking')">الحجز</a></div>
+    <div class="fc-col"><h4>تواصل</h4><a>📞 01205968370</a><a>💬 واتساب</a><a>📧 nabilmalaknabil44@gmail.com</a></div>
+  </div>
+  <div class="foot-bot">© 2024 Wanderlust — جميع الحقوق محفوظة | صُنع بـ ❤ لعشاق السفر</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// CURSOR
+document.addEventListener('mousemove',e=>{
+  const g=document.getElementById('glow');
+  g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+});
+
+// DATA
+const categories=[
+  {icon:'🏖',name:'شاطئية',count:'24 رحلة',color:'#5b8dee'},
+  {icon:'🕌',name:'تاريخية',count:'18 رحلة',color:'#8b5cf6'},
+  {icon:'🏔',name:'مغامرات',count:'12 رحلة',color:'#10b981'},
+  {icon:'💑',name:'شهر عسل',count:'15 رحلة',color:'#ec4899'},
+  {icon:'🕋',name:'دينية',count:'10 رحلة',color:'#f59e0b'},
+  {icon:'👨‍👩‍👧',name:'عائلية',count:'20 رحلة',color:'#06b6d4'},
+  {icon:'🎭',name:'ترفيهية',count:'16 رحلة',color:'#f97316'},
+  {icon:'🌿',name:'طبيعة',count:'9 رحلة',color:'#84cc16'},
+];
+
+const destinations=[
+  {id:1,icon:'🏖',title:'الغردقة الساحرة',loc:'الغردقة، مصر',price:4500,rating:'4.9',badge:'الأكثر حجزاً',days:7,tags:['شاطئية','عائلية','غوص'],bg:'linear-gradient(135deg,#0f4c81,#1565c0)',
+   prog:[{d:'اليوم 1',t:'الوصول والترحيب وتسكين الفندق'},{d:'اليوم 2',t:'جولة الشعاب المرجانية والغوص'},{d:'اليوم 3',t:'رحلة صيد الأسماك في البحر الأحمر'},{d:'اليوم 4',t:'سفاري صحراوي ورباعيات الدفع الرباعي'},{d:'اليوم 5',t:'جولة الأسواق والتسوق'},{d:'اليوم 6',t:'شاطئ حر واستجمام'},{d:'اليوم 7',t:'المغادرة وتوديع حار'}],
+   inc:['نقل من وإلى المطار','إقامة 4 نجوم','وجبات يومية 3 وجبات'],exc:['تذاكر الطيران','رحلات اختيارية','مصاريف شخصية']},
+  {id:2,icon:'🕌',title:'إسطنبول السحرية',loc:'إسطنبول، تركيا',price:12000,rating:'4.8',badge:'الأعلى تقييماً',days:5,tags:['تاريخية','ثقافية','تسوق'],bg:'linear-gradient(135deg,#4a0e6b,#7b1fa2)',
+   prog:[{d:'اليوم 1',t:'المطار ومتحف أيا صوفيا الشهير'},{d:'اليوم 2',t:'قصر توبقابي العثماني والبازار الكبير'},{d:'اليوم 3',t:'رحلة بوسفور وجزر الأميرات'},{d:'اليوم 4',t:'منطقة بيوغلو وشارع الاستقلال'},{d:'اليوم 5',t:'مغادرة إسطنبول بذكريات جميلة'}],
+   inc:['تذاكر طيران ذهاب وإياب','فندق 5 نجوم وسط المدينة','مرشد سياحي محترف'],exc:['التأشيرة التركية','المصاريف الشخصية','وجبات خارج البرنامج']},
+  {id:3,icon:'🏙',title:'دبي الذهبية',loc:'دبي، الإمارات',price:9500,rating:'4.9',badge:'VIP',days:4,tags:['فاخرة','ترفيه','تسوق'],bg:'linear-gradient(135deg,#1a2a4a,#0d3b6b)',
+   prog:[{d:'اليوم 1',t:'الوصول وبرج خليفة وعرض النافورة'},{d:'اليوم 2',t:'سفاري صحراوي وعشاء بدوي'},{d:'اليوم 3',t:'دبي مول والأكواريوم وسكي دبي'},{d:'اليوم 4',t:'مشاوير وتسوق أخير والمغادرة'}],
+   inc:['فندق 5 نجوم فاخر','مرشد سياحي','نقل داخلي VIP'],exc:['تذاكر الطيران','الوجبات الخارجية','دخول الملاهي']},
+  {id:4,icon:'🌹',title:'شهر عسل المالديف',loc:'المالديف',price:18000,rating:'5.0',badge:'💑 رومانسي',days:7,tags:['رومانسية','شاطئية','فاخرة'],bg:'linear-gradient(135deg,#880e4f,#c2185b)',
+   prog:[{d:'اليوم 1',t:'استقبال رومانسي وتسكين الفيلا فوق الماء'},{d:'اليوم 2',t:'غوص وشعاب مرجانية ملونة'},{d:'اليوم 3',t:'عشاء رومانسي على الشاطئ تحت النجوم'},{d:'اليوم 4',t:'جولة الجزر والطيران فوق الأرخبيل'},{d:'اليوم 5',t:'جلسة سبا مزدوجة فاخرة'},{d:'اليوم 6',t:'رحلة غروب الشمس والتأمل'},{d:'اليوم 7',t:'مغادرة بذكريات العمر'}],
+   inc:['فيلا فوق الماء 7 ليالي','وجبات رومانسية يومية','سبا يومي مزدوج','نقل بالزورق الخاص'],exc:['تذاكر الطيران الدولي','الرحلات الإضافية']},
+  {id:5,icon:'🕋',title:'رحلة العمرة المباركة',loc:'مكة المكرمة والمدينة',price:8000,rating:'4.9',badge:'🌙 ديني',days:10,tags:['دينية','روحانية'],bg:'linear-gradient(135deg,#1a3a00,#2e7d32)',
+   prog:[{d:'اليوم 1',t:'السفر والوصول والتوجه للفندق'},{d:'اليوم 2',t:'أداء مناسك العمرة كاملة'},{d:'اليوم 3',t:'زيارة مسجد الحرام والكعبة المشرفة'},{d:'اليوم 4',t:'جبل النور وغار حراء'},{d:'اليوم 5',t:'السفر للمدينة المنورة'},{d:'اليوم 6',t:'المسجد النبوي الشريف'},{d:'اليوم 7',t:'زيارة الآثار الإسلامية'},{d:'اليوم 8',t:'يوم حر ومطوف'},{d:'اليوم 9',t:'التسوق وشراء الهدايا'},{d:'اليوم 10',t:'المغادرة بسلام وأمان'}],
+   inc:['تذاكر طيران','فندق قريب جداً من الحرم','مرشد متخصص','نقل داخلي'],exc:['المصاريف الشخصية','الهدايا']},
+  {id:6,icon:'👨‍👩‍👧',title:'رحلة عائلية أقصر',loc:'الأقصر، مصر',price:3500,rating:'4.7',badge:'👨‍👩‍👧 عائلي',days:3,tags:['عائلية','تاريخية','تعليمية'],bg:'linear-gradient(135deg,#0f3460,#16213e)',
+   prog:[{d:'اليوم 1',t:'وادي الملوك ومقبرة توت عنخ آمون'},{d:'اليوم 2',t:'معبد الكرنك ومعبد الأقصر'},{d:'اليوم 3',t:'تمثالا ممنون والمغادرة'}],
+   inc:['نقل كامل بالأتوبيس السياحي','فندق عائلي 4 نجوم','وجبات كاملة','مرشد سياحي'],exc:['رسوم دخول المواقع الأثرية']},
+];
+
+const offers=[
+  {dis:'30%',title:'عروض الصيف الساخن 🔥',desc:'خصم ضخم على كل رحلات الشاطئ والبحر خلال يوليو وأغسطس',code:'SUMMER30',exp:'ينتهي 31 أغسطس',cls:'oc1'},
+  {dis:'20%',title:'عروض الأعياد الكبرى 🎊',desc:'استمتع بعطلة الأعياد مع خصومات رائعة على رحلات العائلة',code:'EID20',exp:'عرض محدود',cls:'oc2'},
+  {dis:'15%',title:'شهر العسل الأحلى 💑',desc:'لأجمل بداية ابدأ حياتك مع أروع رحلات شهر العسل',code:'LOVE15',exp:'متاح طوال العام',cls:'oc3'},
+];
+
+const reviews=[
+  {av:'م',color:'#5b8dee',name:'محمد السيد',dest:'رحلة الغردقة',stars:'⭐⭐⭐⭐⭐',text:'تجربة لا تُنسى! التنظيم كان رائعاً والفندق تحفة. الفريق كان محترفاً جداً وحريص على راحتنا في كل لحظة.'},
+  {av:'س',color:'#8b5cf6',name:'سارة أحمد',dest:'إسطنبول',stars:'⭐⭐⭐⭐⭐',text:'إسطنبول مع Wanderlust كانت أحلى من أي حاجة توقعتها. المرشد السياحي كان محترف ومعلوماته تاريخية رائعة.'},
+  {av:'ع',color:'#ec4899',name:'أحمد وريم',dest:'شهر العسل المالديف',stars:'⭐⭐⭐⭐⭐',text:'كان حلمنا ومتحقق بأحسن صورة! الفيلا فوق المياه كانت خيال والخدمة 5 نجوم حقيقية. شكراً من القلب!'},
+  {av:'ف',color:'#f59e0b',name:'فاطمة خالد',dest:'رحلة العمرة',stars:'⭐⭐⭐⭐⭐',text:'رحلة مباركة ومنظمة بإحكام. الفندق قريب جداً من الحرم والمرشد كان صبور ومتفهم لاحتياجات الجميع.'},
+  {av:'ك',color:'#10b981',name:'كريم نصر',dest:'أقصر عائلي',stars:'⭐⭐⭐⭐⭐',text:'أولادي استمتعوا جداً! والمرشد كان قادر يشرح التاريخ بطريقة ممتعة للأطفال. هنكرر التجربة بكل تأكيد.'},
+  {av:'ن',color:'#06b6d4',name:'نادية علي',dest:'دبي VIP',stars:'⭐⭐⭐⭐⭐',text:'دبي بتفوق التوقعات! الفندق الفاخر والسفاري والبرج خليفة... كل حاجة كانت على مستوى عالي جداً جداً.'},
+];
+
+const blogs=[
+  {icon:'🌊',tag:'سياحة داخلية',title:'أفضل 10 أماكن في الغردقة لا تفوتك',date:'15 يناير 2024',read:'5 دقائق',
+   content:'الغردقة واحدة من أجمل المدن الساحلية في مصر وتضم مناطق سياحية لا تُحصى. من أبرزها: شاطئ سهل حشيش بمياهه الفيروزية الساحرة، محمية جزيرة أبو منقار للغطس، حديقة الفراشات، الأسواق الشعبية في شارع الشيراتون، سفاري الصحراء والرباعيات المثيرة، المارينا وتجربة ركوب اليخوت الفاخرة. لا تفوتك أيضاً رحلة الغواصة ومشاهدة الشعاب المرجانية الملونة من تحت الماء، وجولة مراكب الصيد مع الصيادين المحليين. الغردقة تناسب الأفراد والعائلات وأصحاب شهر العسل على حد سواء!'},
+  {icon:'✈',tag:'نصائح السفر',title:'10 نصائح ذهبية لأول رحلة خارجية',date:'22 يناير 2024',read:'7 دقائق',
+   content:'قبل سفرك الدولي الأول، تذكر: 1) تأكد من صلاحية جواز سفرك 6 أشهر على الأقل. 2) استخرج التأشيرة مبكراً بـ 3 أسابيع على الأقل. 3) اشترِ تأمين سفر يشمل الطوارئ الطبية. 4) احتفظ بنسخ من جميع مستنداتك في إيميلك. 5) حمّل تطبيقات الخرائط أوفلاين. 6) أخطر البنك بسفرك لتفادي تجميد البطاقة. 7) تعلم بعض الكلمات الأساسية بلغة البلد. 8) خطط لميزانيتك بزيادة 20% للطوارئ. 9) احمل أدوية أساسية. 10) شارك خطة رحلتك مع أحد أفراد العائلة دائماً.'},
+  {icon:'💰',tag:'ميزانية',title:'أرخص 5 وجهات سياحية من مصر',date:'1 فبراير 2024',read:'4 دقائق',
+   content:'تبحث عن سفر بميزانية محدودة؟ إليك أفضل 5 وجهات: 1) جورجيا - تبليسي: طيران بـ 3000 ج والإقامة رخيصة جداً وطبيعة خلابة. 2) أرمينيا: وجهة رائعة وغير مكتشفة بتكاليف منخفضة جداً. 3) المغرب: ثقافة عريقة وأسواق شعبية وطعام رائع. 4) تركيا (أضنة وطرابزون): بعيداً عن إسطنبول الأسعار أرخص بكثير. 5) الأردن: البتراء الوردية والبحر الميت والعقبة بأسعار معقولة جداً. كل هذه الوجهات يمكن تغطيتها بميزانية تبدأ من 5000 ج!'},
+  {icon:'🌹',tag:'شهر العسل',title:'أجمل 7 وجهات لشهر العسل 2024',date:'18 فبراير 2024',read:'6 دقائق',
+   content:'أجمل وجهات شهر العسل لعام 2024: 1) المالديف: الوجهة الأسطورية بفيلاتها فوق المياه الفيروزية. 2) بالي إندونيسيا: معابد رومانسية وحقول أرز خضراء ساحرة. 3) سانتوريني اليونان: غروب شمس أسطوري ومباني بيضاء على البحر. 4) كيب تاون جنوب أفريقيا: مغامرة ورومانسية وطبيعة لا مثيل لها. 5) دبي: فخامة وتسوق وترفيه وأطول نافورة في العالم. 6) جزر المالديف: سكينة وهدوء وجمال طبيعي فريد. 7) مدغشقر: للمغامرين العاشقين للطبيعة البكر النادرة.'},
+  {icon:'🕋',tag:'ديني',title:'دليلك الكامل لرحلة عمرة رمضان',date:'25 فبراير 2024',read:'8 دقائق',
+   content:'العمرة في رمضان تعادل ثواب الحج مع النبي ﷺ. للاستعداد الأمثل: احجز قبل رمضان بـ 3 أشهر على الأقل لأن الأسعار ترتفع بشكل كبير. اصطحب ملابس مريحة وخفيفة تناسب الطقس. احفظ مناسك العمرة كاملة قبل السفر. اختر فندقاً قريباً من الحرم لتوفير الوقت والجهد. استغل أوقات الفجر والضحى للطواف بعيداً عن الزحام. تناول التمر والماء قبل الطواف. لا تنسَ إحضار أدعية مكتوبة. والأهم: النية الصافية لله وكثرة الدعاء والذكر.'},
+  {icon:'🏔',tag:'مغامرات',title:'أروع رحلات المغامرات لعشاق الإثارة',date:'10 مارس 2024',read:'5 دقائق',
+   content:'لعشاق الإثارة والمغامرة، إليك أروع الوجهات: 1) سفاري كينيا وتنزانيا: مشاهدة الأسود والزرافات في موطنها الطبيعي. 2) الغوص في البحر الأحمر: أجمل شعاب مرجانية في العالم. 3) تسلق جبال الألب السويسرية: تحدٍ حقيقي لمحبي التسلق. 4) رحلات الكايت سيرفينج في الدهب: رياضة مذهلة بمناظر خلابة. 5) الرافتينج في نهر النيل بأوغندا: إثارة لا توصف. 6) سباق الرمال في الصحراء المصرية: تجربة لن تنساها أبداً. رحلاتنا تضمن لك الأمان والإثارة معاً!'},
+];
+
+// RENDER
+function renderCats(){
+  document.getElementById('cat-grid').innerHTML=categories.map((c,i)=>`
+    <div class="cat-card" style="animation-delay:${i*0.2}s" onclick="goTo('s-dest')">
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-count" style="color:${c.color}">${c.count}</div>
+    </div>`).join('');
+}
+
+let favs=new Set();
+function renderDest(){
+  document.getElementById('dest-grid').innerHTML=destinations.map(d=>`
+    <div class="dest-card" onclick="openModal(${d.id})">
+      <div class="dest-img" style="background:${d.bg}"><span style="position:relative;z-index:1">${d.icon}</span>
+        <div class="dest-overlay">
+          <span class="dest-rating">⭐ ${d.rating}</span>
+          <span class="dest-badge2">${d.badge}</span>
+        </div>
+        <button class="fav-btn ${favs.has(d.id)?'on':''}" onclick="event.stopPropagation();toggleFav(${d.id},this)">♥</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-title">${d.title}</div>
+        <div class="dest-loc">📍 ${d.loc} &nbsp;|&nbsp; 🕐 ${d.days} أيام</div>
+        <div class="dest-tags">${d.tags.map(t=>`<span class="dtag">${t}</span>`).join('')}</div>
+        <div class="dest-footer">
+          <span class="dest-price">${d.price.toLocaleString()} ج.م</span>
+          <button class="dest-btn" onclick="event.stopPropagation();openModal(${d.id})">التفاصيل</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderOffers(){
+  document.getElementById('offers-grid').innerHTML=offers.map(o=>`
+    <div class="offer-card ${o.cls}">
+      <div class="offer-exp">${o.exp}</div>
+      <div class="offer-dis">${o.dis} خصم</div>
+      <div class="offer-title">${o.title}</div>
+      <div class="offer-desc">${o.desc}</div>
+      <div class="offer-code" onclick="navigator.clipboard.writeText('${o.code}').catch(()=>{});showToast('✅ تم نسخ الكود: ${o.code}')">${o.code}</div><br>
+      <button class="offer-btn" onclick="goTo('s-booking')">احجز الآن</button>
+    </div>`).join('');
+}
+
+function renderReviews(){
+  document.getElementById('rev-grid').innerHTML=reviews.map(r=>`
+    <div class="rev-card">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars">${r.stars}</div>
+      <div class="rev-text">${r.text}</div>
+      <div class="rev-head" style="margin-top:1rem">
+        <div class="rev-av" style="background:${r.color}">${r.av}</div>
+        <div><div class="rev-name">${r.name}</div><div class="rev-dest">📍 ${r.dest}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderBlogs(){
+  const colors=['linear-gradient(135deg,#0f2a5c,#1565c0)','linear-gradient(135deg,#1a0533,#4a0e6b)','linear-gradient(135deg,#0f3a20,#1b5e20)','linear-gradient(135deg,#3e0020,#880e4f)','linear-gradient(135deg,#1a2a00,#558b2f)','linear-gradient(135deg,#0a1a3a,#0d47a1)'];
+  document.getElementById('blog-grid').innerHTML=blogs.map((b,i)=>`
+    <div class="blog-card" onclick="openBlog(${i})">
+      <div class="blog-img" style="background:${colors[i]}">${b.icon}</div>
+      <div class="blog-body">
+        <span class="blog-tag">${b.tag}</span>
+        <div class="blog-title">${b.title}</div>
+        <div class="blog-meta"><span>📅 ${b.date}</span><span>⏱ ${b.read}</span></div>
+        <span class="blog-more">اقرأ المزيد ←</span>
+      </div>
+    </div>`).join('');
+}
+
+// MODAL
+function openModal(id){
+  const d=destinations.find(x=>x.id===id);
+  document.getElementById('modal-box').innerHTML=`
+    <div class="modal-hdr" style="background:${d.bg}">${d.icon}
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2>${d.title}</h2>
+      <div class="modal-sub">📍 ${d.loc} &nbsp;|&nbsp; 🕐 ${d.days} أيام &nbsp;|&nbsp; ⭐ ${d.rating}</div>
+      <div class="modal-grid">
+        <div>
+          <div class="mbox"><h3>📋 البرنامج اليومي</h3>
+            ${d.prog.map(p=>`<div class="pday"><div class="pday-n">${p.d}</div><div class="pday-t">${p.t}</div></div>`).join('')}
+          </div>
+          <div class="mbox"><h3>✅ الخدمات المشمولة</h3>
+            <ul class="inc-l">${d.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+          <div class="mbox"><h3>❌ غير مشمول</h3>
+            <ul class="inc-l exc-l">${d.exc.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        </div>
+        <div>
+          <div class="price-box">
+            <div style="opacity:.8;font-size:13px">السعر يبدأ من</div>
+            <div class="big-price">${d.price.toLocaleString()}</div>
+            <div class="price-sub">جنيه مصري / للفرد</div>
+            <button class="price-btn" onclick="closeModal();goTo('s-booking');showToast('✅ اختر رحلتك من النموذج أدناه')">احجز الآن 🎫</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function openBlog(i){
+  const b=blogs[i];
+  const colors=['linear-gradient(135deg,#0f2a5c,#1565c0)','linear-gradient(135deg,#1a0533,#4a0e6b)','linear-gradient(135deg,#0f3a20,#1b5e20)','linear-gradient(135deg,#3e0020,#880e4f)','linear-gradient(135deg,#1a2a00,#558b2f)','linear-gradient(135deg,#0a1a3a,#0d47a1)'];
+  document.getElementById('modal-box').innerHTML=`
+    <div class="modal-hdr" style="background:${colors[i]};font-size:5rem">${b.icon}
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="blog-tag">${b.tag}</span>
+      <h2 style="margin-top:.5rem">${b.title}</h2>
+      <div class="modal-sub">📅 ${b.date} &nbsp;|&nbsp; ⏱ ${b.read}</div>
+      <p style="color:var(--muted);font-size:14.5px;line-height:1.9;margin-top:.5rem">${b.content}</p>
+      <button class="book-btn" style="margin-top:1.5rem" onclick="closeModal();goTo('s-booking')">احجز رحلتك الآن 🎫</button>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+
+function toggleFav(id,btn){
+  favs.has(id)?(favs.delete(id),btn.classList.remove('on'),showToast('💔 حُذف من المفضلة'))
+  :(favs.add(id),btn.classList.add('on'),showToast('❤️ أُضيف للمفضلة'));
+}
+
+function goTo(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-68,behavior:'smooth'});
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// BOOKING -> WHATSAPP OR EMAIL
+function submitBooking(method){
+  const trip=document.getElementById('bk-trip').value;
+  const name=document.getElementById('bk-name').value.trim();
+  const phone=document.getElementById('bk-phone').value.trim();
+  const date=document.getElementById('bk-date').value;
+  const pax=document.getElementById('bk-pax').value;
+  const pay=document.getElementById('bk-pay').value;
+  const notes=document.getElementById('bk-notes').value.trim();
+
+  if(!name||!phone){showToast('⚠️ من فضلك اكتب الاسم ورقم الهاتف');return}
+
+  if(method==='whatsapp'){
+    const msg=`✈️ طلب حجز جديد من موقع Wanderlust
+
+🗺 الرحلة: ${trip}
+👤 الاسم: ${name}
+📞 الهاتف: ${phone}
+📅 تاريخ السفر: ${date||'لم يُحدد'}
+👥 عدد الأشخاص: ${pax}
+💳 طريقة الدفع: ${pay}
+📝 ملاحظات: ${notes||'لا يوجد'}`;
+    const waNumber='201205968370';
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`,'_blank');
+    showToast('📲 جاري فتح واتساب...');
+  }else{
+    const subject=`طلب حجز جديد - ${trip}`;
+    const body=`الرحلة: ${trip}\nالاسم: ${name}\nالهاتف: ${phone}\nتاريخ السفر: ${date||'لم يُحدد'}\nعدد الأشخاص: ${pax}\nطريقة الدفع: ${pay}\nملاحظات: ${notes||'لا يوجد'}`;
+    window.location.href=`mailto:nabilmalaknabil44@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    showToast('📧 جاري فتح البريد الإلكتروني...');
+  }
+}
+
+// CONTACT -> WHATSAPP OR EMAIL
+function submitContact(method){
+  const name=document.getElementById('ct-name').value.trim();
+  const phone=document.getElementById('ct-phone').value.trim();
+  const message=document.getElementById('ct-msg').value.trim();
+
+  if(!name||!message){showToast('⚠️ من فضلك اكتب الاسم والرسالة');return}
+
+  if(method==='whatsapp'){
+    const msg=`📩 رسالة جديدة من موقع Wanderlust
+
+👤 الاسم: ${name}
+📞 الهاتف: ${phone||'لم يُذكر'}
+💬 الرسالة: ${message}`;
+    const waNumber='201205968370';
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`,'_blank');
+    showToast('📲 جاري فتح واتساب...');
+  }else{
+    const subject=`رسالة جديدة من ${name} - موقع Wanderlust`;
+    const body=`الاسم: ${name}\nالهاتف: ${phone||'لم يُذكر'}\n\nالرسالة:\n${message}`;
+    window.location.href=`mailto:nabilmalaknabil44@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    showToast('📧 جاري فتح البريد الإلكتروني...');
+  }
+}
+
+// INIT
+renderCats();renderDest();renderOffers();renderReviews();renderBlogs();
+</script>
+</body>
+</html>
